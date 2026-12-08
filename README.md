@@ -3,7 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 
-A production-ready Python library turning stateless AI agents into stateful ones by providing recursive reconsideration, knowledge-graph backed memory, and robust tensor/embedding workflows (PMLL-inspired).
+A production-ready Python library turning stateless AI agents into stateful ones by providing recursive reconsideration, knowledge-graph backed memory, and robust tensor/embedding workflows (**RWML / Recursive Working Memory Loop**-inspired; formerly PMLL).
+
+**Core memory pattern now lives at:** [drQedwards/RWML](https://github.com/drQedwards/RWML) — Recursive Working Memory Loop.
 
 Table of contents
 - Overview
@@ -21,7 +23,7 @@ Overview
 --------
 ERS (Enhanced Reconsideration System) is a memory-management and reconsideration framework for AI systems. It combines:
 - persistent memory slots and deferred reconsideration queues,
-- embedding & tensor processing via a PMLL-like lattice and multi-petal attention,
+- embedding & tensor processing via a **RWML-like** lattice and multi-petal attention,
 - knowledge-graph integration (Graphiti) and ID-based memory store (Mem0),
 - recursive loops for multi-pass validation (reconsideration),
 - optional stdlib certificate gate (`certified_reconsider.py`): a caller may attach a finite GF(2) Farkas or tiny DRUP certificate and refuse admission if verification fails; this does not replace heuristic `reconsider_memory` and is not a proof of an open problem.
@@ -36,7 +38,7 @@ Key features
 - ERSPromise: chainable async promises connected to MemoryBlocks for deferred resolution.
 - Deferred queue + MemoryLine: priority & circular buffer memory structures with thread locks.
 - Temporal decay, consensus voting, and contradiction detection (mathematical heuristics).
-- PMLL Lattice + X-Graph routing + AttentionFlower: dynamic tensor routing and embedding refinement.
+- **RWML Lattice** + X-Graph routing + AttentionFlower: dynamic tensor routing and embedding refinement.
 - Graphiti & Mem0 integration for episode addition, querying, and local/global rewrites.
 - LangChain compatibility for conversational KG memory and agent-based grounding.
 - Safe persistence: JSON for structural state and safetensors for lattice/tensor checkpoints.
@@ -48,10 +50,10 @@ High-level components:
 - MemoryBlock — content unit with IDs, confidence, timestamps, embedding and hash. Serializable.
 - ERSPromise — async future wrapper linking memory blocks in chainable promises.
 - MemoryLine — slotted circular buffer for active memory slots and operations (push/pull/move).
-- PMLLLattice — tensor processing core; supports hooks, attention modules, checkpointing via safetensors.
+- **RWMLLattice** — tensor processing core; supports hooks, attention modules, checkpointing via safetensors.
 - XGraphMemory — routing/compression layer for tensor paths.
 - AttentionFlower — multi-petal attention module for richer embedding transformations.
-- PMLL — coordinator for Graphiti, Mem0 and lattice flows (episode addition, querying, rewriting).
+- **RWML** — coordinator for Graphiti, Mem0 and lattice flows (episode addition, querying, rewriting). See [RWML repo](https://github.com/drQedwards/RWML).
 - EnhancedReconsiderationSystem — orchestrator tying KG, memory, lattice, promises, queues and loops.
 
 Core algorithms & behaviors
@@ -61,7 +63,7 @@ Core algorithms & behaviors
 - detect_contradiction(block, neighbours) — semantic/temporal/entity contradiction scoring.
 - reconsider_memory(block) — main reconsideration flow: decay → consensus → contradiction → optional rewrite & re-grounding → embedding re-process.
 - defer_memory(block, score) — enqueue for later reconsideration with score-based scheduling.
-- recursive_loop_check() — iterates slots and queue using PMLL-inspired while-loops for multi-pass reconsideration.
+- recursive_loop_check() — iterates slots and queue using **RWML-inspired** while-loops for multi-pass reconsideration.
 - chain_promises(p1, p2, ...) — links promises and concatenates embedding tails for downstream inference.
 
 Installation
@@ -113,7 +115,7 @@ Configuration & persistence
 - State files:
   - ers_state.json — stores queues, memory-line slots, head pointers and non-tensor data.
   - lattice_state.safetensors — contains lattice tensors and checkpoints.
-- KG: Graphiti (Neo4j recommended). Configure connection URIs and credentials in the PMLL/PMLLConfig class or via environment variables.
+- KG: Graphiti (Neo4j recommended). Configure connection URIs and credentials in the RWML/RWMLConfig class or via environment variables.
 - Mem0: configure IDs and storage backends according to mem0 docs.
 - Checkpointing is safe-tensor based for speed and safety in production.
 
@@ -164,7 +166,7 @@ MIT — see LICENSE file.
 
 Acknowledgements
 ----------------
-Inspired by the "Enhanced Reconsideration" white paper and the work of cognitive-inspired memory & KG systems. Authored by Dr. Q (Dr. Q / Phoenix Harmonic).
+Inspired by the "Enhanced Reconsideration" white paper and the work of cognitive-inspired memory & KG systems. Core memory loop evolved into **Recursive Working Memory Loop (RWML)** at https://github.com/drQedwards/RWML. Authored by Dr. Q (Dr. Q / Phoenix Harmonic).
 
 If you'd like, I can:
 - generate an expanded API reference section with docstring extraction,
